@@ -5,7 +5,7 @@ import sqlite3
 
 import httpx
 import pytest
-from originchain import OriginChain
+from originchain import Client
 
 
 class ApiFixture:
@@ -86,12 +86,10 @@ class ApiFixture:
 @pytest.fixture
 def api():
     state = ApiFixture()
-    client = OriginChain(
-        base_url="https://test.invalid", tenant="test", bearer="test-only", max_retries=0
-    )
-    client._client.close()
-    client._client = httpx.Client(
-        base_url=client.base_url, transport=httpx.MockTransport(state.handle)
+    client = Client(
+        url="https://test.invalid/opaque/database",
+        token="test-only",
+        transport=httpx.MockTransport(state.handle),
     )
     yield client, state
     client.close()

@@ -3,7 +3,7 @@
 Store and retrieve LangChain documents using an OriginChainDB vector table and
 an optional table for document text and metadata.
 
-**Status:** `0.1.0rc1` preview. **License:** Proprietary; the existing license
+**Status:** `0.2.0rc1` source candidate (unpublished). **License:** Proprietary; the existing license
 declaration is unchanged. No open-source license is granted by this release.
 
 ## Repository structure
@@ -19,30 +19,26 @@ Start with the [runnable examples](examples/README.md). For setup, tests and pac
 
 ## Install
 
-Requires Python 3.10+, LangChain Core 0.3 or 1.x, and the OriginChain Python SDK
-0.10.0rc1 or newer (below 1.0). The commands below install a pinned development version of the core SDK and
-the existing adapter preview. Git must be installed; the adapter is not on PyPI.
+Requires Python 3.10+, LangChain Core 0.3 or 1.x, and OriginChain Python SDK
+1.0.0rc1 or newer (below 2.0). Install the pinned SDK source first; package
+publication is paused. Git is required.
 
-```bash
-python -m pip install "originchain @ git+https://github.com/originchaindb/originchaindb-python.git@944cd410ffb11110c00ce925c0c609e11862916b"
-python -m pip install https://github.com/originchaindb/langchain-originchain/releases/download/v0.1.0-rc.1/langchain_originchain-0.1.0rc1-py3-none-any.whl
+```sh
+python -m pip install "originchain @ git+https://github.com/originchaindb/originchaindb-python.git@a85801835902e3981c0829379700bc912cb3cb92"
+git clone https://github.com/originchaindb/langchain-originchain.git
+cd langchain-originchain
+python -m pip install .
 ```
 
-The example uses OpenAI embeddings. Install that provider separately:
+The Python import remains `originchain`. See the
+[SDK support matrix](https://github.com/originchaindb/.github/blob/main/SDK-SUPPORT.md)
+for verified commits and package availability.
 
-```bash
-python -m pip install langchain-openai
-```
-
-The core SDK remains imported as `originchain`; its maintained repository is
-`originchaindb-python`. This source pin is `0.11.0.dev0`, which is unreleased.
-The adapter's `0.1.0rc1` release and proprietary license are unchanged. See the
-[SDK support matrix](https://github.com/originchaindb/.github/blob/main/SDK-SUPPORT.md) for the distinction between source verification and
-published packages.
+The example below uses OpenAI embeddings; install `langchain-openai` separately.
 
 ## Add, search and delete documents
 
-Set `OC_BASE_URL`, `OC_TENANT` and `OC_BEARER` to your database connection values,
+Set `OC_URL` and `OC_TOKEN` to your database connection values,
 and `OPENAI_API_KEY` for the embedding provider. Load credentials through your
 environment or secrets manager.
 
@@ -53,9 +49,9 @@ OpenAI. Use a separate table for each embedding model and dimension.
 ```python
 from langchain_openai import OpenAIEmbeddings
 from langchain_originchain import OriginChainVectorStore
-from originchain import OriginChain
+from originchain import Client
 
-with OriginChain.from_env() as db:
+with Client.from_env() as db:
     db.schemas.register("""
 namespace = "sdk_examples"
 table = "langchain_documents"
@@ -77,9 +73,7 @@ ty = "json"
         table="langchain_vectors",
         text_schema="sdk_examples.langchain_documents",
         dim=1536,
-        embedding=OpenAIEmbeddings(
-            model="text-embedding-3-small", dimensions=1536
-        ),
+        embedding=OpenAIEmbeddings(model="text-embedding-3-small", dimensions=1536),
     )
     ids = store.add_texts(
         ["Returns are accepted within 30 days.", "Express delivery takes two days."],
@@ -157,3 +151,22 @@ python -m build
 
 Tests use real LangChain types and mocked HTTP. Separate live database results
 and package checksums are attached to the [GitHub release](https://github.com/originchaindb/langchain-originchain/releases/tag/v0.1.0-rc.1).
+
+## Client integration and upgrades
+
+You own the client and close it after the store is no longer needed. Pass the
+same configured `Client` to the store; its token provider, HTTP transport, timeout,
+and local request observer apply to every adapter operation. Set `OC_URL` to the
+complete database URL from Connect and `OC_TOKEN` to the scoped bearer token.
+
+For rotating credentials, construct `Client(url=..., token_provider=...)` with a
+callback that reads your current credential cache. A 401 is returned to the
+application without an automatic refresh or replay. The next call reads the
+provider again. Diagnostics contain request metadata, never document text or
+embeddings.
+
+Version 0.2 requires the rebuilt Python SDK 1.0 candidate. Existing store methods
+are preserved. Replace legacy `OriginChain(base_url=..., tenant=..., bearer=...)`
+setup with `Client(url=..., token=...)`; use the complete URL supplied by Connect.
+No vector re-embedding is required by this client upgrade. Stored embeddings must
+still match the index dimension and model.

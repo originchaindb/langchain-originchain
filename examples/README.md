@@ -8,7 +8,7 @@ Install the core SDK and this adapter using [Contributing](../CONTRIBUTING.md), 
 python examples/vector_search.py --help
 ```
 
-Set `OC_BASE_URL`, `OC_TENANT`, `OC_BEARER`, `OC_TABLE` and `OC_QUERY_VECTOR` in your process environment. `OC_QUERY_VECTOR` is a JSON array, for example `[1,0]`. If database identity is enabled, also set both `OC_DB_USER` and `OC_DB_KEY`. Use your own endpoint and scoped credentials; keep them out of files and shell history.
+Set `OC_URL`, `OC_TOKEN`, `OC_TABLE` and `OC_QUERY_VECTOR` in your process environment. `OC_QUERY_VECTOR` is a JSON array, for example `[1,0]`. If database identity is enabled, also set both `OC_DB_USER` and `OC_DB_KEY`. Use your own endpoint and scoped credentials; keep them out of files and shell history.
 
 ```sh
 python examples/vector_search.py

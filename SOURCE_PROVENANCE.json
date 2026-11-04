@@ -1,18 +1,41 @@
 {
   "canonical_source_commit": "5a4da3abdd051c584f4d3848155b06cf8aaf306b",
   "source_path": "sdk/langchain-originchain",
-  "runtime_and_tests_unchanged": true,
+  "runtime_and_tests_unchanged": false,
   "license": "Proprietary",
-  "exported_source_sha256": {
+  "publication_changes": [
+    "Public repository URLs in package metadata",
+    "Current GitHub installation instructions and explicit existing license",
+    "Public package acceptance workflow"
+  ],
+  "adapter_runtime_unchanged": true,
+  "original_exported_source_sha256": {
     "src/langchain_originchain/__init__.py": "ffad6b78d2142e3230697052ccd68c5f2151655448b1c3c561f11620bc42c991",
     "src/langchain_originchain/_support.py": "aeda76d544a45cd1f28775b967cc9cf07e92c36a3786fc808191e576fbea1a3c",
     "src/langchain_originchain/vectorstore.py": "96b124e8a948ebc44a164c9ccfde5e00523a44cfae1a0f44858dcf4ced96f61d",
     "tests/conftest.py": "522ed37bfd2d21775b225f68aca887cc03fdba01026f0ba31b6cab066ec5b0ba",
     "tests/test_vectorstore_interface.py": "e7e39727d995118d505f99838b924bf66ad767ac8ed58fbbf29330f912cf88fb"
   },
-  "publication_changes": [
-    "Public repository URLs in package metadata",
-    "Current GitHub installation instructions and explicit existing license",
-    "Public package acceptance workflow"
+  "source_candidate": "0.2.0rc1",
+  "python_sdk": {
+    "repository": "originchaindb/originchaindb-python",
+    "commit": "a85801835902e3981c0829379700bc912cb3cb92",
+    "version": "1.0.0rc1"
+  },
+  "current_source_sha256": {
+    "src/langchain_originchain/vectorstore.py": "96b124e8a948ebc44a164c9ccfde5e00523a44cfae1a0f44858dcf4ced96f61d",
+    "src/langchain_originchain/_support.py": "aeda76d544a45cd1f28775b967cc9cf07e92c36a3786fc808191e576fbea1a3c",
+    "src/langchain_originchain/__init__.py": "ffad6b78d2142e3230697052ccd68c5f2151655448b1c3c561f11620bc42c991",
+    "tests/conftest.py": "d3883577fc401be9e4ad9daa81351503e7165775593421e3a04445ffd0c4c7fd",
+    "tests/test_client_integration.py": "d7ac7c53318a8c2e16cd56ce59dd9bd54be0c77a51d6ab8f6f8a9b7e3a27fd0f",
+    "tests/test_examples.py": "3e0ba5056c05a8ffc93bde56a797f5a7eb82bfd9f717e2193367b4a7c2321c82",
+    "tests/test_vectorstore_interface.py": "e7e39727d995118d505f99838b924bf66ad767ac8ed58fbbf29330f912cf88fb",
+    "examples/vector_search.py": "7e07f5158ec95f168f0785e9e6cfc4ef2b9bdd13e56fc97bc1daa80e39f97c5a"
+  },
+  "integration_changes": [
+    "Require rebuilt Python SDK 1.0 candidate",
+    "Use public Client transport injection and OC_URL/OC_TOKEN",
+    "Verify credential providers, auth failure propagation and application client ownership",
+    "Real integration-database add/search/delete verified with deterministic supplied embeddings"
   ]
 }

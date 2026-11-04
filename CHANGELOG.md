@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0rc1 — source candidate
+
+- Require the rebuilt Python SDK 1.0 candidate.
+- Use the public Client transport API in acceptance tests.
+- Align examples with OC_URL / OC_TOKEN and document application-owned clients.
+- Preserve existing framework store methods and the proprietary license.
+
 ## 0.1.0rc1
 
 - Validate identifiers and bind SQL values separately.

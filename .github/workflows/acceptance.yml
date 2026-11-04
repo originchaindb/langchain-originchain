@@ -49,7 +49,7 @@ jobs:
             echo 'langchain-core==0.3.0' > constraints.txt
             export PIP_CONSTRAINT="$PWD/constraints.txt"
           fi
-          python -m pip install 'originchain @ git+https://github.com/originchaindb/originchaindb-python.git@944cd410ffb11110c00ce925c0c609e11862916b'
+          python -m pip install 'originchain @ git+https://github.com/originchaindb/originchaindb-python.git@a85801835902e3981c0829379700bc912cb3cb92'
           python -m pip install '.[dev]' build twine
           python -m pip freeze > dependencies.txt
           python -m pip check
@@ -69,7 +69,7 @@ jobs:
           if [ '${{ matrix.frameworks }}' = minimum ]; then
             export PIP_CONSTRAINT="$PWD/constraints.txt"
           fi
-          '${{ matrix.consumer-python }}' -m pip install 'originchain @ git+https://github.com/originchaindb/originchaindb-python.git@944cd410ffb11110c00ce925c0c609e11862916b'
+          '${{ matrix.consumer-python }}' -m pip install 'originchain @ git+https://github.com/originchaindb/originchaindb-python.git@a85801835902e3981c0829379700bc912cb3cb92'
           '${{ matrix.consumer-python }}' -m pip install dist/*.whl pytest
           '${{ matrix.consumer-python }}' -m pip check
           '${{ matrix.consumer-python }}' -m pytest -q --import-mode=importlib tests --junitxml=installed-tests.xml

@@ -37,9 +37,8 @@ def test_vector_example_uses_installed_adapter():
     thread.start()
     env = {key: value for key, value in os.environ.items() if not key.startswith("OC_")}
     env.update(
-        OC_BASE_URL=f"http://127.0.0.1:{server.server_port}",
-        OC_TENANT="fixture",
-        OC_BEARER="fixture-token",
+        OC_URL=f"http://127.0.0.1:{server.server_port}/v1/tenants/fixture",
+        OC_TOKEN="fixture-token",
         OC_DB_USER="fixture-user",
         OC_DB_KEY="fixture-key",
         OC_TABLE="fixture_vectors",
@@ -70,9 +69,9 @@ def test_vector_example_uses_installed_adapter():
         assert normalized["x-oc-db-key"] == "fixture-key"
         assert run("--help").returncode == 0
         assert run(OC_QUERY_VECTOR="[true]").returncode != 0
-        assert run(OC_BEARER="").returncode != 0
+        assert run(OC_TOKEN="").returncode != 0
         assert len(requests) == 1
-        denied = run(OC_BEARER="rejected-fixture-token")
+        denied = run(OC_TOKEN="rejected-fixture-token")
         assert denied.returncode != 0
         assert "Query failed" in denied.stderr
         assert "fixture-private-row-marker" not in denied.stdout + denied.stderr

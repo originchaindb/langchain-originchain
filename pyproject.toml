@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-originchain"
-version = "0.1.0rc1"
+version = "0.2.0rc1"
 description = "LangChain VectorStore adapter for OriginChain - the managed database for AI applications."
 readme = "README.md"
 authors = [{ name = "Silicoyn Technologies", email = "support@originchain.ai" }]
@@ -18,7 +18,7 @@ classifiers = [
 ]
 dependencies = [
   "langchain-core>=0.3.0,<2",
-  "originchain>=0.10.0rc1,<1",
+  "originchain>=1.0.0rc1,<2",
 ]
 
 [project.optional-dependencies]
