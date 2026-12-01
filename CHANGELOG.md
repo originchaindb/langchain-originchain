@@ -2,6 +2,8 @@
 
 ## 0.2.0rc1 — source candidate
 
+- Depend on the Python SDK under its PyPI name `originchaindb` (it was `originchain`);
+  the import name stays `originchain`. Install the SDK from commit `64805b5c519d` or later.
 - Require the rebuilt Python SDK 1.0 candidate.
 - Use the public Client transport API in acceptance tests.
 - Align examples with OC_URL / OC_TOKEN and document application-owned clients.

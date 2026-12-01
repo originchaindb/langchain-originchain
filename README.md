@@ -24,7 +24,7 @@ Requires Python 3.10+, LangChain Core 0.3 or 1.x, and OriginChain Python SDK
 publication is paused. Git is required.
 
 ```sh
-python -m pip install "originchain @ git+https://github.com/originchaindb/originchaindb-python.git@a85801835902e3981c0829379700bc912cb3cb92"
+python -m pip install "originchaindb @ git+https://github.com/originchaindb/originchaindb-python.git@64805b5c519dc3969e26766b2352542be7d834b7"
 git clone https://github.com/originchaindb/langchain-originchain.git
 cd langchain-originchain
 python -m pip install .
