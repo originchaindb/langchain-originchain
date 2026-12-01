@@ -7,7 +7,7 @@ name = "langchain-originchain"
 version = "0.2.0rc1"
 description = "LangChain VectorStore adapter for OriginChain - the managed database for AI applications."
 readme = "README.md"
-authors = [{ name = "Silicoyn Technologies", email = "support@originchain.ai" }]
+authors = [{ name = "Silicoyn Technologies", email = "support@originchaindb.com" }]
 license = { text = "Proprietary" }
 requires-python = ">=3.10"
 classifiers = [
