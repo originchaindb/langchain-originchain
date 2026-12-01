@@ -19,7 +19,7 @@
   "source_candidate": "0.2.0rc1",
   "python_sdk": {
     "repository": "originchaindb/originchaindb-python",
-    "commit": "a85801835902e3981c0829379700bc912cb3cb92",
+    "commit": "64805b5c519dc3969e26766b2352542be7d834b7",
     "version": "1.0.0rc1"
   },
   "current_source_sha256": {

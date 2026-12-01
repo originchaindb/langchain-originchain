@@ -18,7 +18,7 @@ classifiers = [
 ]
 dependencies = [
   "langchain-core>=0.3.0,<2",
-  "originchain>=1.0.0rc1,<2",
+  "originchaindb>=1.0.0rc1,<2",
 ]
 
 [project.optional-dependencies]

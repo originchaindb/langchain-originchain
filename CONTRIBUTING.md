@@ -3,7 +3,7 @@
 Use Python 3.10 or newer. Create and activate a virtual environment, then run these commands from the repository root:
 
 ```sh
-python -m pip install 'originchain @ git+https://github.com/originchaindb/originchaindb-python.git@a85801835902e3981c0829379700bc912cb3cb92'
+python -m pip install 'originchaindb @ git+https://github.com/originchaindb/originchaindb-python.git@64805b5c519dc3969e26766b2352542be7d834b7'
 python -m pip install '.[dev]' build twine
 python -m pip check
 python -m pytest -q --import-mode=importlib tests
